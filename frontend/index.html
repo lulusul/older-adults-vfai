@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Interview AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Voice Interview</h1>
+      <p class="subtitle">Answer each question at your own pace. I’ll listen until you’re done, then we’ll move on or I’ll ask a brief follow-up if I need a bit more.</p>
+    </header>
+
+    <main>
+      <div class="progress" aria-hidden="true">
+        <span class="progress-label">Question <span id="current-q">1</span> of 6</span>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+
+      <div class="prompt-box" id="prompt-box">
+        <p id="current-prompt">Press Start to begin.</p>
+      </div>
+
+      <div class="status" id="status" aria-live="polite"></div>
+
+      <div class="transcript-box" id="transcript-box">
+        <p class="transcript-label">Your response</p>
+        <p id="transcript" class="transcript"></p>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="btn-start" class="btn btn-primary">Start interview</button>
+        <button type="button" id="btn-pause" class="btn btn-secondary" disabled>Pause</button>
+        <button type="button" id="btn-stop" class="btn btn-secondary" disabled>Stop</button>
+      </div>
+    </main>
+
+    <footer>
+      <p>Uses the browser’s speech recognition and synthesis. Best in Chrome. Speak clearly and wait for the prompt before answering.</p>
+    </footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
